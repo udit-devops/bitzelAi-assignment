@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BiztelAI — Machine Shop Digitization</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>BiztelAI · Machine shop digitization</h1>
+        <span>Upload → Gemini extraction → validation → review → analytics</span>
+      </div>
+      <nav>
+        <button type="button" data-nav="upload" class="active">Upload</button>
+        <button type="button" data-nav="history">History</button>
+        <button type="button" data-nav="review">Review</button>
+        <button type="button" data-nav="dashboard">Dashboard</button>
+        <button type="button" data-nav="search">Search</button>
+      </nav>
+    </header>
+    <main>
+      <section data-view="upload">
+        <div class="panel">
+          <h2>1. Upload image or PDF</h2>
+          <div id="dropzone" class="dropzone">Drop a file here or click to browse</div>
+          <input type="file" id="file" accept="image/*,.pdf,application/pdf" />
+          <p id="upload-status" style="margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem"></p>
+          <div id="preview" class="preview-wrap"></div>
+        </div>
+      </section>
+
+      <section data-view="history" class="hidden">
+        <div class="panel">
+          <h2>Upload history</h2>
+          <table id="history-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>File</th>
+                <th>Status</th>
+                <th>Rows</th>
+                <th>Review queue</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section data-view="review" class="hidden">
+        <div class="panel">
+          <h2 id="review-title">Review &amp; correct</h2>
+          <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0">
+            Fields with amber borders: low model confidence or validation warnings. Red: validation errors.
+            <a id="open-file" class="hidden" href="#" target="_blank" rel="noopener" style="color: var(--accent)"
+              >Open original file</a
+            >
+          </p>
+          <div style="margin: 0.75rem 0">
+            <button type="button" class="btn" id="save-review">Save reviewed records</button>
+          </div>
+          <div id="review-table-wrap" style="overflow-x: auto"></div>
+        </div>
+      </section>
+
+      <section data-view="dashboard" class="hidden">
+        <div class="panel">
+          <h2>Operational dashboard</h2>
+          <div id="dashboard-content"></div>
+        </div>
+      </section>
+
+      <section data-view="search" class="hidden">
+        <div class="panel">
+          <h2>Search records</h2>
+          <div class="search-row">
+            <input type="text" id="sq" placeholder="Free text (JSON / filename)" />
+            <input type="text" id="sm" placeholder="Machine no." />
+            <input type="text" id="se" placeholder="Employee no." />
+            <input type="text" id="sw" placeholder="Work order no." />
+            <button type="button" class="btn" id="search-btn">Search</button>
+          </div>
+          <table id="search-table">
+            <thead>
+              <tr>
+                <th>Doc</th>
+                <th></th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div id="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
