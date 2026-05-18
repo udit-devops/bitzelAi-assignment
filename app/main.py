@@ -34,8 +34,15 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="stat
 @app.on_event("startup")
 def on_startup() -> None:
     init_db()
-    get_settings().upload_dir.mkdir(parents=True, exist_ok=True)
-    logger.info("Database initialized")
+    
+    # Resolves absolute path dynamically on Linux/Render containers
+    upload_path = get_settings().upload_dir.resolve()
+    upload_path.mkdir(parents=True, exist_ok=True)
+    
+    # Mounts safely right here
+    app.mount("/uploads", StaticFiles(directory=str(upload_path)), name="uploads")
+    
+    logger.info(f"Database initialized. Uploads mapped to: {upload_path}")
 
 
 @app.get("/", response_class=HTMLResponse)
